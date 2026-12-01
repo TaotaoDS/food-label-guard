@@ -77,6 +77,35 @@ footer .disc{margin-bottom:6px}
 footer a{color:var(--ink-soft)}
 .empty{display:none;padding:40px 0;text-align:center;color:var(--ink-faint);font-size:14px;border:1px dashed var(--line);border-radius:4px;margin-top:20px}
 @media (max-width:640px){.score-num{font-size:44px}.score-row{gap:18px}}
+
+/* ===== 检验报告单（A4 竖版，导出/打印专用，页面内隐藏）===== */
+#report-sheet{display:none;width:794px;min-height:1123px;background:#fff;color:#1a1a1a;
+  font-family:'SimSun','Songti SC',serif;padding:48px 56px;box-sizing:border-box}
+#report-sheet .rs-head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px double #1a1a1a;padding-bottom:14px}
+#report-sheet .rs-brand .zh{font-size:26px;font-weight:700;letter-spacing:.3em;color:#1B4332}
+#report-sheet .rs-brand .en{font-size:12px;color:#666;letter-spacing:.15em;margin-top:2px}
+#report-sheet .rs-meta{font-size:12.5px;text-align:right;line-height:1.9}
+#report-sheet h2{font-size:20px;text-align:center;letter-spacing:.5em;margin:22px 0 18px;font-weight:700}
+#report-sheet .sec{margin-top:16px}
+#report-sheet .sec h3{font-size:14px;font-weight:700;border-left:4px solid #1B4332;padding-left:8px;margin-bottom:8px}
+#report-sheet .src{border:1px solid #ccc;padding:10px 12px;font-size:13px;line-height:1.8;background:#FAFAF8}
+#report-sheet table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+#report-sheet table th,#report-sheet table td{border:1px solid #999;padding:7px 9px;text-align:left;vertical-align:top}
+#report-sheet table th{background:#EEF2EF;font-weight:700;white-space:nowrap}
+#report-sheet .summary{display:flex;gap:12px;margin-top:6px}
+#report-sheet .summary div{flex:1;border:1px solid #999;padding:10px;text-align:center}
+#report-sheet .summary .v{font-family:var(--mono);font-size:30px;font-weight:700}
+#report-sheet .summary .k{font-size:12px;color:#555}
+#report-sheet .verdict-line{font-size:14px;font-weight:700;margin-top:8px}
+#report-sheet .disc{margin-top:22px;font-size:12px;color:#444;border-top:1px solid #999;padding-top:10px;line-height:1.9}
+#report-sheet .sign{display:flex;justify-content:space-between;margin-top:26px;font-size:13px}
+/* 打印：只出报告单，A4 */
+@media print{
+  body *{display:none !important}
+  #report-sheet{display:block !important;width:100%;min-height:auto;padding:0;border:none}  #report-sheet *{display:revert !important}
+  @page{size:A4;margin:18mm 16mm}
+}
+
 </style>
 </head>
 <body>
@@ -100,12 +129,36 @@ footer a{color:var(--ink-soft)}
 
 <div id="result"></div>
 
-<div class="export-zone"><button class="export" id="exp">导出报告图片</button></div>
+<div class="export-zone"><button class="export" id="exp">导出报告图片</button> <button class="export" id="print">导出 PDF（打印）</button></div>
 
 <footer>
   <p class="disc">本工具为辅助自查参考，不构成法律意见；最终合规判断请咨询专业机构。</p>
   <p>规则库与引擎 <a href="https://github.com/TaotaoDS/food-label-guard" target="_blank" rel="noopener">MIT 开源</a> · 引擎与 DSH 插件同源 · 2027-03-16 GB 7718-2025 / GB 28050-2025 新规条款已纳入</p>
 </footer>
+</div>
+
+
+<div id="report-sheet">
+  <div class="rs-head">
+    <div class="rs-brand"><div class="zh">食标卫士</div><div class="en">FOODLABELGUARD</div></div>
+    <div class="rs-meta">报告编号：<span id="rs-no"></span><br>检验日期：<span id="rs-date"></span><br>规则库版本：v0.1.1（102 条）</div>
+  </div>
+  <h2>食品文案合规性自查报告</h2>
+  <div class="sec"><h3>一、送检内容</h3><div class="src" id="rs-src"></div></div>
+  <div class="sec"><h3>二、检验结果汇总</h3>
+    <div class="summary">
+      <div><div class="v" id="rs-score"></div><div class="k">合规评分</div></div>
+      <div><div class="v" id="rs-ban"></div><div class="k">绝对禁止</div></div>
+      <div><div class="v" id="rs-cond"></div><div class="k">条件限制</div></div>
+      <div><div class="v" id="rs-risk"></div><div class="k">高风险</div></div>
+    </div>
+    <div class="verdict-line">判定结论：<span id="rs-verdict"></span></div>
+  </div>
+  <div class="sec"><h3>三、命中明细</h3>
+    <table><thead><tr><th style="width:36px">序号</th><th style="width:150px">命中词</th><th style="width:110px">类别</th><th>法规依据</th><th style="width:180px">整改建议</th></tr></thead><tbody id="rs-rows"></tbody></table>
+  </div>
+  <div class="sec disc"><b>声明</b><br>1. 本报告由食标卫士规则引擎自动生成，属辅助自查参考，不构成法律意见；最终合规判断请咨询专业机构。2. 规则依据截至报告生成日的公开法规文本，法规更新可能导致结论变化。3. 本工具于本机浏览器完成全部计算，送检内容未上传任何服务器。</div>
+  <div class="sign"><span>送检方：用户本机自查</span><span>工具：食标卫士 v0.1.1（引擎与 DSH 插件同源）</span></div>
 </div>
 
 <script>
@@ -151,7 +204,8 @@ function render(text, hits, s){
   const R = $('result');
   if(!hits.length){
     R.innerHTML = `<div class="verdict"><div class="score-row"><div class="score-num good">100</div><div class="score-side"><span class="grade pass">未命中</span><br>规则库 ${RULES.length} 条全部通过。发布前建议人工复核营养声称数值与图文视觉。</div></div></div>`;
-    $('exp').parentElement.style.display='none'; return;
+    fillSheet(text, [], {ban:0,cond:0,risk:0,score:100});
+    $('exp').parentElement.style.display='block'; return;
   }
   const grade = s.ban>0 ? '<span class="grade fix">不可发布</span>' : (s.cond>0?'<span class="grade fix">需核实</span>':'<span class="grade pass">谨慎发布</span>');
   const cls = s.score>=80?'good':(s.score>=50?'warn':'bad');
@@ -173,20 +227,36 @@ function render(text, hits, s){
   R.innerHTML = html;
   document.querySelectorAll('.finding .toggle-law').forEach(t=>t.addEventListener('click',()=>t.parentElement.classList.toggle('open')));
   $('exp').parentElement.style.display='block';
+  fillSheet(text, hits, s);
 }
 
+
+const VERDICT_TEXT = s => s.ban>0 ? '不可发布：存在绝对禁止级违规，须整改后复扫' : (s.cond>0 ? '需核实：存在条件限制类声称，达标方可使用' : '谨慎发布：存在高风险表述，建议复核');
+function fillSheet(text, hits, s){
+  const now = new Date();
+  $('rs-no').textContent = 'FLG-' + now.getFullYear() + String(now.getMonth()+1).padStart(2,'0') + String(now.getDate()).padStart(2,'0') + '-' + String(Math.floor(Math.random()*9000)+1000);
+  $('rs-date').textContent = now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0')+' '+String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+  $('rs-src').textContent = text;
+  $('rs-score').textContent = s.score;
+  $('rs-score').style.color = s.score>=80 ? '#1B4332' : (s.score>=50 ? '#B7791F' : '#C0392B');
+  $('rs-ban').textContent = s.ban; $('rs-cond').textContent = s.cond; $('rs-risk').textContent = s.risk;
+  $('rs-verdict').textContent = VERDICT_TEXT(s);
+  const CATN = {absolute_ban:'绝对禁止', conditional:'条件限制', high_risk:'高风险'};
+  $('rs-rows').innerHTML = hits.map((h,i)=>`<tr><td>${i+1}</td><td><b>${esc(h.matched.join(' / '))}</b></td><td>${CATN[h.category]||h.category}</td><td>${esc((h.laws||[]).join('；'))}</td><td>${esc(h.suggestion||h.condition||'删除或提供佐证')}</td></tr>`).join('');
+}
 $('exp').addEventListener('click', async ()=>{
-  const el = document.querySelector('.wrap');
+  const el = $('report-sheet');
+  el.style.display='block';
   try{
-    const dataUrl = await htmlToImage.toPng(el, {pixelRatio: 2, backgroundColor: '#FAFAF7', cacheBust: true});
+    const dataUrl = await htmlToImage.toPng(el, {pixelRatio: 2, backgroundColor: '#FFFFFF', cacheBust: true});
     const a = document.createElement('a');
-    a.download = '食标卫士-扫描报告.png';
+    a.download = ($('rs-no').textContent||'食标卫士') + '-合规自查报告.png';
     a.href = dataUrl;
     a.click();
-  }catch(err){
-    alert('导出失败：' + err.message + '（可改用浏览器截图）');
-  }
+  }catch(err){ alert('导出失败：' + err.message); }
+  finally{ el.style.display='none'; }
 });
+$('print').addEventListener('click', ()=>{ window.print(); });
 </script>
 </body>
 </html>
