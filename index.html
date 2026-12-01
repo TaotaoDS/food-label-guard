@@ -78,27 +78,237 @@ footer a{color:var(--ink-soft)}
 .empty{display:none;padding:40px 0;text-align:center;color:var(--ink-faint);font-size:14px;border:1px dashed var(--line);border-radius:4px;margin-top:20px}
 @media (max-width:640px){.score-num{font-size:44px}.score-row{gap:18px}}
 
-/* ===== 检验报告单（A4 竖版，导出/打印专用，页面内隐藏）===== */
-#report-sheet{display:none;width:794px;min-height:1123px;background:#fff;color:#1a1a1a;
-  font-family:'SimSun','Songti SC',serif;padding:48px 56px;box-sizing:border-box}
-#report-sheet .rs-head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px double #1a1a1a;padding-bottom:14px}
-#report-sheet .rs-brand .zh{font-size:26px;font-weight:700;letter-spacing:.3em;color:#1B4332}
-#report-sheet .rs-brand .en{font-size:12px;color:#666;letter-spacing:.15em;margin-top:2px}
-#report-sheet .rs-meta{font-size:12.5px;text-align:right;line-height:1.9}
-#report-sheet h2{font-size:20px;text-align:center;letter-spacing:.5em;margin:22px 0 18px;font-weight:700}
-#report-sheet .sec{margin-top:16px}
-#report-sheet .sec h3{font-size:14px;font-weight:700;border-left:4px solid #1B4332;padding-left:8px;margin-bottom:8px}
-#report-sheet .src{border:1px solid #ccc;padding:10px 12px;font-size:13px;line-height:1.8;background:#FAFAF8}
-#report-sheet table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
-#report-sheet table th,#report-sheet table td{border:1px solid #999;padding:7px 9px;text-align:left;vertical-align:top}
-#report-sheet table th{background:#EEF2EF;font-weight:700;white-space:nowrap}
-#report-sheet .summary{display:flex;gap:12px;margin-top:6px}
-#report-sheet .summary div{flex:1;border:1px solid #999;padding:10px;text-align:center}
-#report-sheet .summary .v{font-family:var(--mono);font-size:30px;font-weight:700}
-#report-sheet .summary .k{font-size:12px;color:#555}
-#report-sheet .verdict-line{font-size:14px;font-weight:700;margin-top:8px}
-#report-sheet .disc{margin-top:22px;font-size:12px;color:#444;border-top:1px solid #999;padding-top:10px;line-height:1.9}
-#report-sheet .sign{display:flex;justify-content:space-between;margin-top:26px;font-size:13px}
+/* ===== 检验报告单（A4 竖版，导出/打印专用）===== */
+#report-sheet{display:none;width:794px;min-height:1123px;background:#fff;color:#20242B;
+  font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;padding:0;box-sizing:border-box;overflow:hidden}
+#report-sheet .rs-band{background:linear-gradient(135deg,#123B2C,#1B4332 55%,#2D6A4F);color:#fff;padding:30px 48px 24px}
+#report-sheet .rs-band .row1{display:flex;justify-content:space-between;align-items:flex-start}
+#report-sheet .rs-band .zh{font-size:27px;font-weight:700;letter-spacing:.32em}
+#report-sheet .rs-band .sub{font-size:11px;letter-spacing:.28em;opacity:.75;margin-top:5px;font-family:var(--mono)}
+#report-sheet .rs-band .no{font-family:var(--mono);font-size:12px;text-align:right;opacity:.92;line-height:2}
+#report-sheet .rs-band .no b{font-size:13px;letter-spacing:.05em}
+#report-sheet .rs-band .rule-tag{display:inline-block;margin-top:8px;font-size:11px;padding:2px 12px;border:1px solid rgba(255,255,255,.35);border-radius:2px;letter-spacing:.15em}
+#report-sheet .rs-title{padding:26px 48px 4px;text-align:center}
+#report-sheet .rs-title h2{font-size:21px;font-weight:700;letter-spacing:.42em;text-indent:.42em;color:#1a1a1a}
+#report-sheet .rs-title .sub{font-size:11.5px;color:#8A9099;letter-spacing:.18em;margin-top:4px;font-family:var(--mono)}
+#report-sheet .rs-body{padding:18px 48px 30px}
+#report-sheet .sec{margin-top:18px}
+#report-sheet .sec h3{font-size:14px;font-weight:700;color:#123B2C;padding-left:10px;border-left:4px solid #1B4332;margin-bottom:10px;letter-spacing:.08em}
+#report-sheet .src{border:1px solid #D8DfD8;border-left:none;background:#F6F8F6;padding:14px 18px;font-size:13.5px;line-height:2;position:relative}
+#report-sheet .src::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:#1B4332}
+#report-sheet table{width:100%;border-collapse:collapse;font-size:12.5px}
+#report-sheet table th{background:#123B2C;color:#fff;font-weight:600;padding:9px 12px;text-align:left;letter-spacing:.05em}
+#report-sheet table td{padding:9px 12px;border-bottom:1px solid #E4E7E2;vertical-align:top;line-height:1.7}
+#report-sheet table tr:nth-child(even) td{background:#F7F9F7}
+#report-sheet td b{color:#C0392B;background:#FBF1EF;padding:1px 6px;border-radius:2px}
+#report-sheet .badge{display:inline-block;padding:2px 10px;border-radius:2px;font-size:11.5px;font-weight:600;letter-spacing:.05em}
+#report-sheet .badge.red{background:#FBF1EF;color:#C0392B}
+#report-sheet .badge.amber{background:#FCF6EA;color:#B7791F}
+#report-sheet .badge.orange{background:#FCF1EB;color:#C2410C}
+#report-sheet .summary{display:flex;gap:14px;margin-top:2px}
+#report-sheet .summary div{flex:1;background:#F6F8F6;border-top:3px solid #1B4332;padding:14px 10px 12px;text-align:center}
+#report-sheet .summary div.red-top{border-top-color:#C0392B}
+#report-sheet .summary div.amber-top{border-top-color:#B7791F}
+#report-sheet .summary div.orange-top{border-top-color:#C2410C}
+#report-sheet .summary .v{font-family:var(--mono);font-size:34px;font-weight:700;line-height:1.1}
+#report-sheet .summary .k{font-size:12px;color:#5A6B60;margin-top:3px;letter-spacing:.1em}
+#report-sheet .verdict-box{margin-top:14px;background:#F6F8F6;border-left:4px solid #C0392B;padding:12px 16px;font-size:13.5px}
+#report-sheet .verdict-box b{color:#C0392B}
+#report-sheet .verdict-box.pass{border-left-color:#1B4332}
+#report-sheet .verdict-box.pass b{color:#1B4332}
+#report-sheet .disc{margin-top:20px;background:#F1F3F1;border-radius:4px;padding:14px 18px;font-size:11.5px;color:#4A5550;line-height:2}
+#report-sheet .disc b{color:#123B2C}
+#report-sheet .sign{display:flex;justify-content:space-between;margin-top:24px;padding:0 4px;font-size:12px;color:#5A6B60}
+#report-sheet .sign .mono{font-family:var(--mono);font-size:11px;color:#8A9099}
+/* 打印：只出报告单，A4 */
+/* 打印：只出报告单，A4 */
+@media print{
+  body *{display:none !important}
+  #report-sheet{display:block !important;width:100%;min-height:auto;padding:0;border:none}  #report-sheet *{display:revert !important}
+  @page{size:A4;margin:18mm 16mm}
+}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><span class="zh">食标卫士</span><span class="en">FoodLabelGuard</span></div>
+  <p class="value-prop">发布前 30 秒自查食品文案与标签文字——<strong>命中即标红，附法规依据与整改方向。</strong>全部计算在本机浏览器完成，文字不出你的设备。</p>
+  <p class="meta">规则库 v0.1.0 · 101 条 · 广告法 / 食品安全法 / 食品标识监督管理办法 / GB 7718-2025 / GB 28050 交叉</p>
+</header>
+
+<section class="input-zone">
+  <label class="label" for="input">粘贴商品文案 / 标签文字</label>
+  <textarea id="input" placeholder="例：采用古法纯手工熬制，0蔗糖0添加，增强免疫力，全家老少皆宜……" maxlength="2000"></textarea>
+  <div class="counter"><span id="cnt">0</span> / 2000</div>
+  <div class="actions">
+    <button class="scan" id="btn" disabled>开始扫描</button>
+    <span class="hint">回车键 Ctrl+Enter 也可触发 · 不上传任何数据</span>
+  </div>
+  <div class="empty" id="empty">粘贴文字后开始扫描。</div>
+</section>
+
+<div id="result"></div>
+
+<div class="export-zone"><button class="export" id="exp">导出报告图片</button> <button class="export" id="print">导出 PDF（打印）</button></div>
+
+<footer>
+  <p class="disc">本工具为辅助自查参考，不构成法律意见；最终合规判断请咨询专业机构。</p>
+  <p>规则库与引擎 <a href="https://github.com/TaotaoDS/food-label-guard" target="_blank" rel="noopener">MIT 开源</a> · 引擎与 DSH 插件同源 · 2027-03-16 GB 7718-2025 / GB 28050-2025 新规条款已纳入</p>
+</footer>
+</div>
+
+
+<div id="report-sheet">
+  <div class="rs-band">
+    <div class="row1">
+      <div><div class="zh">食标卫士</div><div class="sub">FOODLABELGUARD · COMPLIANCE SELF-CHECK</div></div>
+      <div class="no">报告编号<br><b id="rs-no"></b><br><span class="rule-tag">规则库 v0.1.1 · 102 条</span></div>
+    </div>
+  </div>
+  <div class="rs-title"><h2>食品文案合规性自查报告</h2><div class="sub">FOOD COPY COMPLIANCE SELF-CHECK REPORT</div></div>
+  <div class="rs-body">
+    <div class="sec"><h3>送检内容</h3><div class="src" id="rs-src"></div></div>
+    <div class="sec"><h3>检验结果</h3>
+      <div class="summary">
+        <div><div class="v" id="rs-score"></div><div class="k">合规评分</div></div>
+        <div class="red-top"><div class="v" id="rs-ban"></div><div class="k">绝对禁止</div></div>
+        <div class="amber-top"><div class="v" id="rs-cond"></div><div class="k">条件限制</div></div>
+        <div class="orange-top"><div class="v" id="rs-risk"></div><div class="k">高风险</div></div>
+      </div>
+      <div class="verdict-box" id="rs-verdict-box">判定结论：<b id="rs-verdict"></b></div>
+    </div>
+    <div class="sec"><h3>命中明细</h3>
+      <table><thead><tr><th style="width:34px">序号</th><th style="width:140px">命中词</th><th style="width:100px">类别</th><th>法规依据</th><th style="width:170px">整改建议</th></tr></thead><tbody id="rs-rows"></tbody></table>
+    </div>
+    <div class="disc"><b>声明</b>&nbsp;&nbsp;① 本报告由食标卫士规则引擎于用户本机自动生成，属辅助自查参考，不构成法律意见，最终合规判断请咨询专业机构。② 法规依据截至报告生成日的公开文本，法规更新可能影响结论。③ 全部计算于本机浏览器完成，送检内容未上传任何服务器。</div>
+    <div class="sign"><span>送检方式：本机自查</span><span class="mono">Engine v0.1.1 · 与 DSH 插件同源</span></div>
+  </div>
+</div>
+<script>TYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>食标卫士 · 食品文案合规自查</title>
+<script src="./vendor/html-to-image.js"></script>
+<style>
+:root{
+  --paper:#FAFAF7; --ink:#1C2B24; --ink-soft:#5A6B60; --ink-faint:#8FA096;
+  --green:#1B4332; --green-soft:#2D6A4F; --line:#E4E7E2; --line-soft:#EEF0EC;
+  --red:#C0392B; --red-bg:#FBF1EF; --amber:#B7791F; --amber-bg:#FCF6EA; --orange:#C2410C; --orange-bg:#FCF1EB;
+  --mono:'SF Mono','Cascadia Code',Consolas,'Courier New',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px 96px}
+/* 头 */
+header{padding:56px 0 40px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:baseline;gap:14px}
+.brand .zh{font-size:30px;font-weight:700;letter-spacing:.04em;color:var(--green)}
+.brand .en{font-family:var(--mono);font-size:14px;color:var(--ink-faint);letter-spacing:.08em}
+.value-prop{margin-top:14px;font-size:16px;color:var(--ink-soft);max-width:38em}
+.value-prop strong{color:var(--ink);font-weight:600}
+.meta{margin-top:10px;font-family:var(--mono);font-size:12.5px;color:var(--ink-faint)}
+/* 输入区 */
+section.input-zone{padding:36px 0 8px}
+.label{font-size:13.5px;font-weight:600;color:var(--ink-soft);letter-spacing:.06em;margin-bottom:10px;display:block}
+textarea{width:100%;min-height:150px;padding:18px 20px;font-size:15.5px;line-height:1.8;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:4px;resize:vertical;transition:border-color .2s;font-family:inherit}
+textarea:focus{outline:none;border-color:var(--green-soft)}
+textarea::placeholder{color:#B5BDB6}
+.counter{font-family:var(--mono);font-size:12px;color:var(--ink-faint);text-align:right;margin-top:8px}
+.actions{display:flex;align-items:center;gap:16px;margin-top:14px}
+button.scan{padding:13px 34px;font-size:15.5px;font-weight:600;color:var(--paper);background:var(--green);border:none;border-radius:3px;cursor:pointer;letter-spacing:.12em;transition:transform .1s,background .2s}
+button.scan:hover{background:var(--green-soft)}
+button.scan:active{transform:scale(.98)}
+button.scan:disabled{opacity:.4;cursor:not-allowed}
+.hint{font-size:13px;color:var(--ink-faint)}
+/* 结果区 */
+#result{margin-top:8px}
+.verdict{padding:34px 0 30px;border-bottom:1px solid var(--line)}
+.verdict .score-row{display:flex;align-items:center;gap:28px}
+.score-num{font-family:var(--mono);font-size:58px;font-weight:700;line-height:1;letter-spacing:-.02em}
+.score-num.good{color:var(--green-soft)}.score-num.warn{color:var(--amber)}.score-num.bad{color:var(--red)}
+.score-side{font-size:14.5px;color:var(--ink-soft)}
+.score-side .grade{display:inline-block;padding:3px 14px;border-radius:2px;font-weight:600;font-size:15px;margin-bottom:8px;letter-spacing:.1em}
+.grade.pass{background:#EAF3EE;color:var(--green-soft)}.grade.fix{background:var(--red-bg);color:var(--red)}
+.findings-head{padding:30px 0 14px;font-size:13.5px;font-weight:600;color:var(--ink-soft);letter-spacing:.06em}
+.finding{border-left:4px solid;padding:16px 0 16px 20px;margin-bottom:6px;cursor:default;animation:fadein .4s ease both}
+.finding.red{border-color:var(--red);animation-delay:.05s}
+.finding.amber{border-color:var(--amber);animation-delay:.1s}
+.finding.orange{border-color:var(--orange);animation-delay:.15s}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.finding .head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.finding .cat{font-family:var(--mono);font-size:12px;letter-spacing:.08em;padding:2px 9px;border-radius:2px}
+.finding.red .cat{background:var(--red-bg);color:var(--red)}
+.finding.amber .cat{background:var(--amber-bg);color:var(--amber)}
+.finding.orange .cat{background:var(--orange-bg);color:var(--orange)}
+.finding .word{font-size:16.5px;font-weight:700}
+.finding .word em{font-style:normal;background:linear-gradient(transparent 62%,var(--red-bg) 0);padding:0 2px}
+.finding .laws{margin-top:6px;font-size:13.5px;color:var(--ink-soft)}
+.finding .cond{margin-top:4px;font-size:13.5px;color:var(--amber)}
+.finding .fix{margin-top:4px;font-size:13.5px;color:var(--green-soft)}
+.finding .fix::before{content:"整改 ";font-family:var(--mono);font-size:11.5px;color:var(--ink-faint);letter-spacing:.05em}
+.finding .toggle-law{margin-top:6px;font-size:12.5px;color:var(--ink-faint);cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+.finding .law-detail{display:none;margin-top:6px;font-size:13px;color:var(--ink-faint);border-top:1px dashed var(--line);padding-top:6px}
+.finding.open .law-detail{display:block}
+.clean{padding:44px 0;text-align:center;color:var(--green-soft)}
+.clean .big{font-size:44px;font-weight:700;font-family:var(--mono)}
+.clean p{margin-top:8px;color:var(--ink-soft)}
+.export-zone{display:none;margin-top:30px;text-align:center}
+button.export{padding:11px 28px;font-size:14px;color:var(--green);background:transparent;border:1px solid var(--green);border-radius:3px;cursor:pointer;letter-spacing:.1em;transition:all .2s}
+button.export:hover{background:var(--green);color:var(--paper)}
+/* 页脚 */
+footer{margin-top:80px;padding-top:24px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-faint)}
+footer .disc{margin-bottom:6px}
+footer a{color:var(--ink-soft)}
+.empty{display:none;padding:40px 0;text-align:center;color:var(--ink-faint);font-size:14px;border:1px dashed var(--line);border-radius:4px;margin-top:20px}
+@media (max-width:640px){.score-num{font-size:44px}.score-row{gap:18px}}
+
+/* ===== 检验报告单（A4 竖版，导出/打印专用）===== */
+#report-sheet{display:none;width:794px;min-height:1123px;background:#fff;color:#20242B;
+  font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;padding:0;box-sizing:border-box;overflow:hidden}
+#report-sheet .rs-band{background:linear-gradient(135deg,#123B2C,#1B4332 55%,#2D6A4F);color:#fff;padding:30px 48px 24px}
+#report-sheet .rs-band .row1{display:flex;justify-content:space-between;align-items:flex-start}
+#report-sheet .rs-band .zh{font-size:27px;font-weight:700;letter-spacing:.32em}
+#report-sheet .rs-band .sub{font-size:11px;letter-spacing:.28em;opacity:.75;margin-top:5px;font-family:var(--mono)}
+#report-sheet .rs-band .no{font-family:var(--mono);font-size:12px;text-align:right;opacity:.92;line-height:2}
+#report-sheet .rs-band .no b{font-size:13px;letter-spacing:.05em}
+#report-sheet .rs-band .rule-tag{display:inline-block;margin-top:8px;font-size:11px;padding:2px 12px;border:1px solid rgba(255,255,255,.35);border-radius:2px;letter-spacing:.15em}
+#report-sheet .rs-title{padding:26px 48px 4px;text-align:center}
+#report-sheet .rs-title h2{font-size:21px;font-weight:700;letter-spacing:.42em;text-indent:.42em;color:#1a1a1a}
+#report-sheet .rs-title .sub{font-size:11.5px;color:#8A9099;letter-spacing:.18em;margin-top:4px;font-family:var(--mono)}
+#report-sheet .rs-body{padding:18px 48px 30px}
+#report-sheet .sec{margin-top:18px}
+#report-sheet .sec h3{font-size:14px;font-weight:700;color:#123B2C;padding-left:10px;border-left:4px solid #1B4332;margin-bottom:10px;letter-spacing:.08em}
+#report-sheet .src{border:1px solid #D8DfD8;border-left:none;background:#F6F8F6;padding:14px 18px;font-size:13.5px;line-height:2;position:relative}
+#report-sheet .src::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:#1B4332}
+#report-sheet table{width:100%;border-collapse:collapse;font-size:12.5px}
+#report-sheet table th{background:#123B2C;color:#fff;font-weight:600;padding:9px 12px;text-align:left;letter-spacing:.05em}
+#report-sheet table td{padding:9px 12px;border-bottom:1px solid #E4E7E2;vertical-align:top;line-height:1.7}
+#report-sheet table tr:nth-child(even) td{background:#F7F9F7}
+#report-sheet td b{color:#C0392B;background:#FBF1EF;padding:1px 6px;border-radius:2px}
+#report-sheet .badge{display:inline-block;padding:2px 10px;border-radius:2px;font-size:11.5px;font-weight:600;letter-spacing:.05em}
+#report-sheet .badge.red{background:#FBF1EF;color:#C0392B}
+#report-sheet .badge.amber{background:#FCF6EA;color:#B7791F}
+#report-sheet .badge.orange{background:#FCF1EB;color:#C2410C}
+#report-sheet .summary{display:flex;gap:14px;margin-top:2px}
+#report-sheet .summary div{flex:1;background:#F6F8F6;border-top:3px solid #1B4332;padding:14px 10px 12px;text-align:center}
+#report-sheet .summary div.red-top{border-top-color:#C0392B}
+#report-sheet .summary div.amber-top{border-top-color:#B7791F}
+#report-sheet .summary div.orange-top{border-top-color:#C2410C}
+#report-sheet .summary .v{font-family:var(--mono);font-size:34px;font-weight:700;line-height:1.1}
+#report-sheet .summary .k{font-size:12px;color:#5A6B60;margin-top:3px;letter-spacing:.1em}
+#report-sheet .verdict-box{margin-top:14px;background:#F6F8F6;border-left:4px solid #C0392B;padding:12px 16px;font-size:13.5px}
+#report-sheet .verdict-box b{color:#C0392B}
+#report-sheet .verdict-box.pass{border-left-color:#1B4332}
+#report-sheet .verdict-box.pass b{color:#1B4332}
+#report-sheet .disc{margin-top:20px;background:#F1F3F1;border-radius:4px;padding:14px 18px;font-size:11.5px;color:#4A5550;line-height:2}
+#report-sheet .disc b{color:#123B2C}
+#report-sheet .sign{display:flex;justify-content:space-between;margin-top:24px;padding:0 4px;font-size:12px;color:#5A6B60}
+#report-sheet .sign .mono{font-family:var(--mono);font-size:11px;color:#8A9099}
+/* 打印：只出报告单，A4 */
 /* 打印：只出报告单，A4 */
 @media print{
   body *{display:none !important}
@@ -204,7 +414,7 @@ function render(text, hits, s){
   const R = $('result');
   if(!hits.length){
     R.innerHTML = `<div class="verdict"><div class="score-row"><div class="score-num good">100</div><div class="score-side"><span class="grade pass">未命中</span><br>规则库 ${RULES.length} 条全部通过。发布前建议人工复核营养声称数值与图文视觉。</div></div></div>`;
-    fillSheet(text, [], {ban:0,cond:0,risk:0,score:100});
+    fillSheet(text, [], {ban:0,cond:0,risk:0,score:100}); if(!$('rs-verdict').textContent) $('rs-verdict').textContent='通过：未命中任何禁用规则'; $('rs-verdict-box').className='verdict-box pass';
     $('exp').parentElement.style.display='block'; return;
   }
   const grade = s.ban>0 ? '<span class="grade fix">不可发布</span>' : (s.cond>0?'<span class="grade fix">需核实</span>':'<span class="grade pass">谨慎发布</span>');
@@ -241,8 +451,9 @@ function fillSheet(text, hits, s){
   $('rs-score').style.color = s.score>=80 ? '#1B4332' : (s.score>=50 ? '#B7791F' : '#C0392B');
   $('rs-ban').textContent = s.ban; $('rs-cond').textContent = s.cond; $('rs-risk').textContent = s.risk;
   $('rs-verdict').textContent = VERDICT_TEXT(s);
-  const CATN = {absolute_ban:'绝对禁止', conditional:'条件限制', high_risk:'高风险'};
-  $('rs-rows').innerHTML = hits.map((h,i)=>`<tr><td>${i+1}</td><td><b>${esc(h.matched.join(' / '))}</b></td><td>${CATN[h.category]||h.category}</td><td>${esc((h.laws||[]).join('；'))}</td><td>${esc(h.suggestion||h.condition||'删除或提供佐证')}</td></tr>`).join('');
+  $('rs-verdict-box').className = 'verdict-box' + (s.ban>0||s.cond>0 ? '' : ' pass');
+  const CATN = {absolute_ban:['绝对禁止','red'], conditional:['条件限制','amber'], high_risk:['高风险','orange']};
+  $('rs-rows').innerHTML = hits.map((h,i)=>{const c=CATN[h.category]||[h.category,'orange'];return `<tr><td>${i+1}</td><td><b>${esc(h.matched.join(' / '))}</b></td><td><span class="badge ${c[1]}">${c[0]}</span></td><td>${esc((h.laws||[]).join('；'))}</td><td>${esc(h.suggestion||h.condition||'删除或提供佐证')}</td></tr>`}).join('');
 }
 $('exp').addEventListener('click', async ()=>{
   const el = $('report-sheet');
