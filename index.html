@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>食标卫士 · 食品文案合规自查</title>
+<script src="./vendor/html-to-image.js"></script>
+<style>
+:root{
+  --paper:#FAFAF7; --ink:#1C2B24; --ink-soft:#5A6B60; --ink-faint:#8FA096;
+  --green:#1B4332; --green-soft:#2D6A4F; --line:#E4E7E2; --line-soft:#EEF0EC;
+  --red:#C0392B; --red-bg:#FBF1EF; --amber:#B7791F; --amber-bg:#FCF6EA; --orange:#C2410C; --orange-bg:#FCF1EB;
+  --mono:'SF Mono','Cascadia Code',Consolas,'Courier New',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px 96px}
+/* 头 */
+header{padding:56px 0 40px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:baseline;gap:14px}
+.brand .zh{font-size:30px;font-weight:700;letter-spacing:.04em;color:var(--green)}
+.brand .en{font-family:var(--mono);font-size:14px;color:var(--ink-faint);letter-spacing:.08em}
+.value-prop{margin-top:14px;font-size:16px;color:var(--ink-soft);max-width:38em}
+.value-prop strong{color:var(--ink);font-weight:600}
+.meta{margin-top:10px;font-family:var(--mono);font-size:12.5px;color:var(--ink-faint)}
+/* 输入区 */
+section.input-zone{padding:36px 0 8px}
+.label{font-size:13.5px;font-weight:600;color:var(--ink-soft);letter-spacing:.06em;margin-bottom:10px;display:block}
+textarea{width:100%;min-height:150px;padding:18px 20px;font-size:15.5px;line-height:1.8;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:4px;resize:vertical;transition:border-color .2s;font-family:inherit}
+textarea:focus{outline:none;border-color:var(--green-soft)}
+textarea::placeholder{color:#B5BDB6}
+.counter{font-family:var(--mono);font-size:12px;color:var(--ink-faint);text-align:right;margin-top:8px}
+.actions{display:flex;align-items:center;gap:16px;margin-top:14px}
+button.scan{padding:13px 34px;font-size:15.5px;font-weight:600;color:var(--paper);background:var(--green);border:none;border-radius:3px;cursor:pointer;letter-spacing:.12em;transition:transform .1s,background .2s}
+button.scan:hover{background:var(--green-soft)}
+button.scan:active{transform:scale(.98)}
+button.scan:disabled{opacity:.4;cursor:not-allowed}
+.hint{font-size:13px;color:var(--ink-faint)}
+/* 结果区 */
+#result{margin-top:8px}
+.verdict{padding:34px 0 30px;border-bottom:1px solid var(--line)}
+.verdict .score-row{display:flex;align-items:center;gap:28px}
+.score-num{font-family:var(--mono);font-size:58px;font-weight:700;line-height:1;letter-spacing:-.02em}
+.score-num.good{color:var(--green-soft)}.score-num.warn{color:var(--amber)}.score-num.bad{color:var(--red)}
+.score-side{font-size:14.5px;color:var(--ink-soft)}
+.score-side .grade{display:inline-block;padding:3px 14px;border-radius:2px;font-weight:600;font-size:15px;margin-bottom:8px;letter-spacing:.1em}
+.grade.pass{background:#EAF3EE;color:var(--green-soft)}.grade.fix{background:var(--red-bg);color:var(--red)}
+.findings-head{padding:30px 0 14px;font-size:13.5px;font-weight:600;color:var(--ink-soft);letter-spacing:.06em}
+.finding{border-left:4px solid;padding:16px 0 16px 20px;margin-bottom:6px;cursor:default;animation:fadein .4s ease both}
+.finding.red{border-color:var(--red);animation-delay:.05s}
+.finding.amber{border-color:var(--amber);animation-delay:.1s}
+.finding.orange{border-color:var(--orange);animation-delay:.15s}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.finding .head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.finding .cat{font-family:var(--mono);font-size:12px;letter-spacing:.08em;padding:2px 9px;border-radius:2px}
+.finding.red .cat{background:var(--red-bg);color:var(--red)}
+.finding.amber .cat{background:var(--amber-bg);color:var(--amber)}
+.finding.orange .cat{background:var(--orange-bg);color:var(--orange)}
+.finding .word{font-size:16.5px;font-weight:700}
+.finding .word em{font-style:normal;background:linear-gradient(transparent 62%,var(--red-bg) 0);padding:0 2px}
+.finding .laws{margin-top:6px;font-size:13.5px;color:var(--ink-soft)}
+.finding .cond{margin-top:4px;font-size:13.5px;color:var(--amber)}
+.finding .fix{margin-top:4px;font-size:13.5px;color:var(--green-soft)}
+.finding .fix::before{content:"整改 ";font-family:var(--mono);font-size:11.5px;color:var(--ink-faint);letter-spacing:.05em}
+.finding .toggle-law{margin-top:6px;font-size:12.5px;color:var(--ink-faint);cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+.finding .law-detail{display:none;margin-top:6px;font-size:13px;color:var(--ink-faint);border-top:1px dashed var(--line);padding-top:6px}
+.finding.open .law-detail{display:block}
+.clean{padding:44px 0;text-align:center;color:var(--green-soft)}
+.clean .big{font-size:44px;font-weight:700;font-family:var(--mono)}
+.clean p{margin-top:8px;color:var(--ink-soft)}
+.export-zone{display:none;margin-top:30px;text-align:center}
+button.export{padding:11px 28px;font-size:14px;color:var(--green);background:transparent;border:1px solid var(--green);border-radius:3px;cursor:pointer;letter-spacing:.1em;transition:all .2s}
+button.export:hover{background:var(--green);color:var(--paper)}
+/* 页脚 */
+footer{margin-top:80px;padding-top:24px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-faint)}
+footer .disc{margin-bottom:6px}
+footer a{color:var(--ink-soft)}
+.empty{display:none;padding:40px 0;text-align:center;color:var(--ink-faint);font-size:14px;border:1px dashed var(--line);border-radius:4px;margin-top:20px}
+@media (max-width:640px){.score-num{font-size:44px}.score-row{gap:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><span class="zh">食标卫士</span><span class="en">FoodLabelGuard</span></div>
+  <p class="value-prop">发布前 30 秒自查食品文案与标签文字——<strong>命中即标红，附法规依据与整改方向。</strong>全部计算在本机浏览器完成，文字不出你的设备。</p>
+  <p class="meta">规则库 v0.1.0 · 101 条 · 广告法 / 食品安全法 / 食品标识监督管理办法 / GB 7718-2025 / GB 28050 交叉</p>
+</header>
+
+<section class="input-zone">
+  <label class="label" for="input">粘贴商品文案 / 标签文字</label>
+  <textarea id="input" placeholder="例：采用古法纯手工熬制，0蔗糖0添加，增强免疫力，全家老少皆宜……" maxlength="2000"></textarea>
+  <div class="counter"><span id="cnt">0</span> / 2000</div>
+  <div class="actions">
+    <button class="scan" id="btn" disabled>开始扫描</button>
+    <span class="hint">回车键 Ctrl+Enter 也可触发 · 不上传任何数据</span>
+  </div>
+  <div class="empty" id="empty">粘贴文字后开始扫描。</div>
+</section>
+
+<div id="result"></div>
+
+<div class="export-zone"><button class="export" id="exp">导出报告图片</button></div>
+
+<footer>
+  <p class="disc">本工具为辅助自查参考，不构成法律意见；最终合规判断请咨询专业机构。</p>
+  <p>规则库与引擎 <a href="https://github.com/TaotaoDS/food-label-guard" target="_blank" rel="noopener">MIT 开源</a> · 引擎与 DSH 插件同源 · 2027-03-16 GB 7718-2025 / GB 28050-2025 新规条款已纳入</p>
+</footer>
+</div>
+
+<script>
+let RULES = [];
+const $ = id => document.getElementById(id);
+const CAT = {
+  absolute_ban:{cls:'red', cat:'绝对禁止', catEng:'BAN'},
+  conditional:{cls:'amber', cat:'条件限制', catEng:'CONDITIONAL'},
+  high_risk:{cls:'orange', cat:'高风险', catEng:'CAUTION'}
+};
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+fetch('./rules.json').then(r=>r.json()).then(d=>{RULES = Array.isArray(d)?d:d.rules||[];}).catch(()=>{});
+
+$('input').addEventListener('input', e=>{
+  $('cnt').textContent = e.target.value.length;
+  $('btn').disabled = !e.target.value.trim();
+});
+$('input').addEventListener('keydown', e=>{ if((e.ctrlKey||e.metaKey)&&e.key==='Enter') $('btn').click(); });
+
+function hitText(text, p){
+  if(Array.isArray(p)) return p.filter(w=>text.toLowerCase().includes(w.toLowerCase()));
+  try{ const m = text.match(new RegExp(p,'gi')); return m?[...new Set(m)]:[]; }
+  catch(e){ return text.toLowerCase().includes(p.toLowerCase())?[p]:[]; }
+}
+
+$('btn').addEventListener('click', ()=>{
+  const text = $('input').value;
+  if(!text.trim()) return;
+  const hits = [];
+  for(const r of RULES){
+    const words = hitText(text, r.pattern||[]);
+    if(words.length) hits.push({...r, matched:words});
+  }
+  const ban = hits.filter(h=>h.category==='absolute_ban').length;
+  const cond = hits.filter(h=>h.category==='conditional').length;
+  const risk = hits.filter(h=>h.category==='high_risk').length;
+  const score = Math.max(0, 100 - ban*20 - cond*10 - risk*5);
+  render(text, hits, {ban,cond,risk,score});
+});
+
+function render(text, hits, s){
+  const R = $('result');
+  if(!hits.length){
+    R.innerHTML = `<div class="verdict"><div class="score-row"><div class="score-num good">100</div><div class="score-side"><span class="grade pass">未命中</span><br>规则库 ${RULES.length} 条全部通过。发布前建议人工复核营养声称数值与图文视觉。</div></div></div>`;
+    $('exp').parentElement.style.display='none'; return;
+  }
+  const grade = s.ban>0 ? '<span class="grade fix">不可发布</span>' : (s.cond>0?'<span class="grade fix">需核实</span>':'<span class="grade pass">谨慎发布</span>');
+  const cls = s.score>=80?'good':(s.score>=50?'warn':'bad');
+  let html = `<div class="verdict"><div class="score-row"><div class="score-num ${cls}">${s.score}</div><div class="score-side">${grade}命中 <b style="font-family:var(--mono)">${hits.length}</b> 条（绝对禁止 ${s.ban} · 条件限制 ${s.cond} · 高风险 ${s.risk}）<br><span style="font-family:var(--mono);font-size:13px">扣分：绝对禁止 ×-20 · 条件限制 ×-10 · 高风险 ×-5</span></div></div></div>`;
+  html += `<div class="findings-head">命中明细（点击条目展开法规原文）</div>`;
+  hits.sort((a,b)=>({absolute_ban:0,conditional:1,high_risk:2}[a.category]-{absolute_ban:0,conditional:1,high_risk:2}[b.category]));
+  hits.forEach((h,i)=>{
+    const c = CAT[h.category]||CAT.high_risk;
+    const words = h.matched.map(w=>`<em>${esc(w)}</em>`).join(' / ');
+    html += `<div class="finding ${c.cls}" style="animation-delay:${i*60}ms">
+      <div class="head"><span class="cat">${c.catEng} · ${c.cat}</span><span class="word">命中：${words}</span></div>
+      <div class="laws">依据：${esc((h.laws||[]).join('；')).slice(0,120)}</div>
+      ${h.condition?`<div class="cond">达标条件：${esc(h.condition)}</div>`:''}
+      ${h.suggestion?`<div class="fix">${esc(h.suggestion)}</div>`:''}
+      <div class="toggle-law">法规原文 ▾</div>
+      <div class="law-detail">${esc((h.laws||[]).join('\n'))}</div>
+    </div>`;
+  });
+  R.innerHTML = html;
+  document.querySelectorAll('.finding .toggle-law').forEach(t=>t.addEventListener('click',()=>t.parentElement.classList.toggle('open')));
+  $('exp').parentElement.style.display='block';
+}
+
+$('exp').addEventListener('click', async ()=>{
+  const el = document.querySelector('.wrap');
+  try{
+    const dataUrl = await htmlToImage.toPng(el, {pixelRatio: 2, backgroundColor: '#FAFAF7', cacheBust: true});
+    const a = document.createElement('a');
+    a.download = '食标卫士-扫描报告.png';
+    a.href = dataUrl;
+    a.click();
+  }catch(err){
+    alert('导出失败：' + err.message + '（可改用浏览器截图）');
+  }
+});
+</script>
+</body>
+</html>
