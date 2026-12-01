@@ -1,0 +1,4 @@
+# 注册只读扫描工具；工具读取随包分发的技能、模板和规则库。
+- insert:
+    - id: food-label-guard
+      name: food-label-guard

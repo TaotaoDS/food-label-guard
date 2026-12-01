@@ -1,0 +1,28 @@
+{
+  "name": "food-label-guard",
+  "version": "0.1.0",
+  "description": "食标卫士 M1：食品文字稿本地规则自查",
+  "private": true,
+  "type": "module",
+  "main": "./plugin/index.mjs",
+  "files": [
+    "plugin/*.mjs",
+    "rules/rules.json",
+    "skills/*.md",
+    "docs/rules-source.md",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.2.1-rc.2 <0.3.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": ">=0.0.1-rc.1 <0.3.0"
+  }
+}
